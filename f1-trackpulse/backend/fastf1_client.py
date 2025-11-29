@@ -96,3 +96,44 @@ def get_circuit_info(year: int, event_name: str) -> Dict[str, Any]:
     except Exception as e:
         print(f"Error fetching circuit info: {e}")
         return {}
+
+
+def get_race_results(session: fastf1.core.Session) -> List[Dict[str, Any]]:
+    """
+    Fetches race results for a given FastF1 session object.
+    
+    Args:
+        session: A loaded FastF1 session object (should be a Race session)
+        
+    Returns:
+        List of race result dictionaries with position, driver info, team, points, status
+    """
+    try:
+        # Get results from the session
+        results = session.results
+        
+        if results is None or results.empty:
+            return []
+        
+        # Convert to list of dictionaries
+        race_results = []
+        
+        for idx, row in results.iterrows():
+            result = {
+                'position': int(row['Position']) if pd.notna(row['Position']) else None,
+                'driver_number': int(row['DriverNumber']) if pd.notna(row['DriverNumber']) else None,
+                'driver_abbreviation': str(row['Abbreviation']) if pd.notna(row['Abbreviation']) else '',
+                'driver_full_name': str(row['FullName']) if pd.notna(row['FullName']) else '',
+                'team_name': str(row['TeamName']) if pd.notna(row['TeamName']) else '',
+                'points': float(row['Points']) if pd.notna(row['Points']) else None,
+                'status': str(row['Status']) if pd.notna(row['Status']) else None,
+                'grid_position': int(row['GridPosition']) if pd.notna(row['GridPosition']) else None,
+            }
+            race_results.append(result)
+        
+        return race_results
+    
+    except Exception as e:
+        print(f"Error fetching race results: {e}")
+        return []
+

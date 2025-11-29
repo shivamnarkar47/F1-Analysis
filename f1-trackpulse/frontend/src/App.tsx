@@ -1,6 +1,6 @@
 import Map from './components/Map';
 import Sidebar from './components/Sidebar';
-import TemperatureChart from './components/TemperatureChart';
+import RaceResults from './components/RaceResults';
 import { useAppStore } from './store/appStore';
 import './App.css';
 
@@ -16,10 +16,10 @@ function App() {
                 <Sidebar />
             </div>
 
-            {/* Temperature Chart - Bottom */}
+            {/* Race Results - Bottom (shows for all sessions) */}
             {selectedSession && (
                 <div className="absolute bottom-4 left-4 right-4  max-w-4xl mx-auto">
-                    <TemperatureChart
+                    <RaceResults
                         sessionId={selectedSession.id}
                         sessionName={selectedSession.session_name}
                     />
@@ -30,3 +30,4 @@ function App() {
 }
 
 export default App;
+

@@ -34,3 +34,17 @@ export interface WeatherSample {
   track_temp: number | null;
   humidity: number | null;
 }
+
+export interface RaceResult {
+  id: number;
+  session_id: number;
+  position: number;
+  driver_number: number | null;
+  driver_abbreviation: string;
+  driver_full_name: string;
+  team_name: string;
+  points: number | null;
+  status: string | null;
+  grid_position: number | null;
+}
+

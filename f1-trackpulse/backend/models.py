@@ -43,6 +43,7 @@ class Session(Base):
     # Relationships
     event = relationship("Event", back_populates="sessions")
     weather_samples = relationship("WeatherSample", back_populates="session")
+    race_results = relationship("RaceResult", back_populates="session")
 
 
 class WeatherSample(Base):
@@ -57,3 +58,21 @@ class WeatherSample(Base):
 
     # Relationships
     session = relationship("Session", back_populates="weather_samples")
+
+
+class RaceResult(Base):
+    __tablename__ = "race_results"
+
+    id = Column(Integer, primary_key=True, index=True)
+    session_id = Column(Integer, ForeignKey("sessions.id"), nullable=False)
+    position = Column(Integer, nullable=False)  # Finishing position
+    driver_number = Column(Integer, nullable=True)  # Driver's race number
+    driver_abbreviation = Column(String, nullable=False)  # e.g., "VER", "HAM"
+    driver_full_name = Column(String, nullable=False)  # Full driver name
+    team_name = Column(String, nullable=False)  # Team name
+    points = Column(Float, nullable=True)  # Championship points earned
+    status = Column(String, nullable=True)  # e.g., "Finished", "DNF", "+1 Lap"
+    grid_position = Column(Integer, nullable=True)  # Starting grid position
+
+    # Relationships
+    session = relationship("Session", back_populates="race_results")

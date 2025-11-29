@@ -83,3 +83,28 @@ class WeatherSample(WeatherSampleBase):
 
     class Config:
         from_attributes = True
+
+
+# RaceResult Schemas
+class RaceResultBase(BaseModel):
+    position: int
+    driver_number: Optional[int] = None
+    driver_abbreviation: str
+    driver_full_name: str
+    team_name: str
+    points: Optional[float] = None
+    status: Optional[str] = None
+    grid_position: Optional[int] = None
+
+
+class RaceResultCreate(RaceResultBase):
+    session_id: int
+
+
+class RaceResult(RaceResultBase):
+    id: int
+    session_id: int
+
+    class Config:
+        from_attributes = True
+

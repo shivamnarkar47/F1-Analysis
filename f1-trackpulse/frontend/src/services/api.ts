@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Circuit, Event, Session, WeatherSample } from '../types';
+import type { Circuit, Event, Session, WeatherSample, RaceResult } from '../types';
 
 // Base URL for the API - update this if your backend runs on a different port
 const API_BASE_URL = 'http://localhost:8001';
@@ -54,6 +54,12 @@ export const sessionAPI = {
         const response = await api.get<WeatherSample[]>(`/sessions/${sessionId}/weather`);
         return response.data;
     },
+
+    getRaceResults: async (sessionId: number): Promise<RaceResult[]> => {
+        const response = await api.get<RaceResult[]>(`/sessions/${sessionId}/results`);
+        return response.data;
+    },
 };
 
 export default api;
+
